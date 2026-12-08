@@ -20,7 +20,7 @@ public class slowSolution
 
                 if(sum<=sumN){
                     ans+=maxN*maxN;
-                    continue;
+
                 }
                 else{
                     maxN=sumN-sum+maxN;
