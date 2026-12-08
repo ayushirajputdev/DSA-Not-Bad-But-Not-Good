@@ -12,7 +12,6 @@ public class MountainPeek {
                     ans=heights[j];
                     break;
                 }
-
             }
             heights[i]=ans;
 

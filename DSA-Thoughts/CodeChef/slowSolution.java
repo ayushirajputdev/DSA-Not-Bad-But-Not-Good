@@ -27,7 +27,6 @@ public class slowSolution
                     ans+=maxN*maxN;
                     break;
                 }
-
             }
             System.out.println(ans);
 
