@@ -1,22 +1,24 @@
 package BinarySearch;
 
 public class CalculatingNthRoot {
-    static int prodpower(int num,int power){
-        int prod=1;
+    static long prodpower(int num,int power,int limit){
+        long prod=1;
         while(power!=0){
             prod*=num;
+            if(prod>limit){
+                return prod;
+            }
             power--;
         }
         return prod;
     }
-    static int nthRoot(int N, int M) {
-        // code here
+    static int NthRoot(int N, int M) {
         if(M==0){
             return 0;}
         int low=1,high=M,ans=-1;
         while(low<=high){
             int mid=low+(high-low)/2;
-            if(prodpower(mid,N)<=M){
+            if(prodpower(mid,N,M)<=M){
                 ans=mid;
                 low=mid+1;
             }
@@ -25,7 +27,7 @@ public class CalculatingNthRoot {
             }
         }
 
-        if(prodpower(ans,N)==M){
+        if(ans!=-1&&prodpower(ans,N,M)==M){
             return ans;
         }
         return -1;
@@ -34,7 +36,7 @@ public class CalculatingNthRoot {
     public static void main(String[] args) {
         int nthroot=3;
         int numbertobeobtain=343;
-        int ans=nthRoot(nthroot,numbertobeobtain);
+        int ans=NthRoot(nthroot,numbertobeobtain);
         System.out.println("The number whose power is "+nthroot+"so as to get "+numbertobeobtain+" is "+ans);
     }
 }
