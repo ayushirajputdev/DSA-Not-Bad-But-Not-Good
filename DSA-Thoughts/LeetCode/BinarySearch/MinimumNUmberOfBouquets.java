@@ -9,25 +9,25 @@ public class MinimumNUmberOfBouquets {
         int bou=0;
         int ans=-1;
         int max=0,min=Integer.MAX_VALUE;
-        for(int i=0;i<bloomDay.length;i++){
-            if(max<=bloomDay[i]){
-                max=bloomDay[i];
+        for (int j : bloomDay) {
+            if (max <= j) {
+                max = j;
             }
-            if(min>=bloomDay[i]){
-                min=bloomDay[i];
+            if (min >= j) {
+                min = j;
             }
         }
         while(min<=max){
             int mid=min+(max-min)/2;
-            for(int i=0;i<bloomDay.length;i++){
-                if(bloomDay[i]<=mid){
+            for (int j : bloomDay) {
+                if (j <= mid) {
                     counter++;
-                }else{
-                    counter=0;
+                } else {
+                    counter = 0;
                 }
-                if(counter>=k){
+                if (counter >= k) {
                     bou++;
-                    counter=0;
+                    counter = 0;
                 }
 
             }
