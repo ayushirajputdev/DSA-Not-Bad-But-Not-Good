@@ -41,7 +41,7 @@ public class BookAllocationProblem {
 
             int [] nums = {12, 34, 67, 90};
         int m=2;
-        System.out.println(findPages(nums,m));
+        System.out.println("the answer is "+findPages(nums,m));
     }
 
     }
